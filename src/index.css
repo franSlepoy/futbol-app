@@ -1,0 +1,366 @@
+/* ──────────────── TOKENS ──────────────── */
+:root {
+  --bg:        #0d1117;
+  --sidebar:   #161b22;
+  --card:      #21262d;
+  --border:    rgba(255,255,255,0.08);
+  --border2:   rgba(255,255,255,0.14);
+  --text:      #e6edf3;
+  --text-soft: #8b949e;
+  --accent:    #238636;
+  --accent-h:  #2ea043;
+  --radius:    8px;
+  --font:      'Inter', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+#root { height: 100vh; }
+
+/* ──────────────── LAYOUT ──────────────── */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ──────────────── SIDEBAR ──────────────── */
+.sidebar {
+  width: 340px;
+  min-width: 340px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 1.5rem;
+}
+
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-ball { font-size: 2rem; }
+
+.logo-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: 2px;
+  color: var(--text);
+}
+
+/* ──────────────── SECTIONS ──────────────── */
+.sidebar-section {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+  margin-bottom: 2px;
+}
+
+.field-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-soft);
+  margin-bottom: 2px;
+  display: block;
+}
+
+.field-input {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  padding: 7px 10px;
+  outline: none;
+  transition: border-color .15s;
+}
+.field-input:focus { border-color: rgba(255,255,255,0.3); }
+.field-input::placeholder { color: var(--text-soft); }
+.field-input[type="date"], .field-input[type="time"] {
+  color-scheme: dark;
+}
+
+.row-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* ──────────────── MODE BUTTONS ──────────────── */
+.mode-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 8px 0;
+  background: var(--card);
+  border: 1.5px solid var(--border2);
+  border-radius: var(--radius);
+  color: var(--text-soft);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.mode-btn:hover { border-color: rgba(255,255,255,0.3); color: var(--text); }
+.mode-btn-active {
+  background: var(--accent);
+  border-color: var(--accent-h);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(35,134,54,.4);
+}
+
+/* ──────────────── TEAM PANEL ──────────────── */
+.team-panel {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.team-header {
+  margin-bottom: 10px;
+  padding-left: 8px;
+  border-left: 3px solid;
+}
+
+.team-header-top {
+  margin-bottom: 8px;
+}
+
+.team-name-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border2);
+  color: var(--text);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 2px;
+  padding: 2px 0 4px;
+  outline: none;
+  transition: border-color .15s;
+}
+.team-name-input:focus { border-bottom-color: rgba(255,255,255,0.4); }
+.team-name-input::placeholder { color: var(--text-soft); }
+
+.color-row, .formation-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.color-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.color-swatches {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform .1s;
+  padding: 0;
+}
+.swatch:hover { transform: scale(1.2); }
+.swatch-active { border-color: #fff !important; transform: scale(1.15); }
+
+.formation-select {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  padding: 4px 8px;
+  outline: none;
+  cursor: pointer;
+}
+
+/* ──────────────── PLAYER ROWS ──────────────── */
+.players-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.player-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.photo-thumb {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: opacity .15s;
+  position: relative;
+}
+.photo-thumb::after {
+  content: '📷';
+  position: absolute;
+  font-size: 10px;
+  bottom: -1px;
+  right: -1px;
+  background: rgba(0,0,0,0.7);
+  border-radius: 50%;
+  padding: 1px;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.photo-thumb:hover::after { opacity: 1; }
+.photo-thumb:hover { opacity: 0.85; }
+
+.photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-thumb span {
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.player-name-input {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 12px;
+  padding: 5px 8px;
+  outline: none;
+  transition: border-color .15s;
+  min-width: 0;
+}
+.player-name-input:focus { border-color: rgba(255,255,255,0.25); }
+.player-name-input::placeholder { color: var(--text-soft); font-size: 11px; }
+
+.pos-badge {
+  font-size: 10px;
+  font-weight: 800;
+  border: 1px solid;
+  border-radius: 4px;
+  padding: 1px 5px;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* ──────────────── DOWNLOAD BUTTON ──────────────── */
+.download-btn {
+  margin: 14px 16px 4px;
+  padding: 12px;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 4px 16px rgba(35,134,54,.35);
+}
+.download-btn:hover:not(:disabled) {
+  background: var(--accent-h);
+  box-shadow: 0 4px 24px rgba(35,134,54,.5);
+  transform: translateY(-1px);
+}
+.download-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.drag-hint {
+  font-size: 11px;
+  color: var(--text-soft);
+  padding: 0 16px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ──────────────── MAIN PITCH AREA ──────────────── */
+.main-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(35,134,54,.07) 0%, transparent 70%),
+    var(--bg);
+  overflow: auto;
+  padding: 24px;
+}
+
+.pitch-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.pitch-note {
+  font-size: 12px;
+  color: var(--text-soft);
+  text-align: center;
+  opacity: 0.7;
+}
